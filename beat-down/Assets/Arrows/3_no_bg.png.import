@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6gtgh026gyht"
-path="res://.godot/imported/4.png-e8600db9a161070ff29848104629bc46.ctex"
+uid="uid://cr2hhwxjf06jp"
+path="res://.godot/imported/3_no_bg.png-6e22b5d9a64d8d98b85c7a80d2d0e27d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Arrows/4.png"
-dest_files=["res://.godot/imported/4.png-e8600db9a161070ff29848104629bc46.ctex"]
+source_file="res://Assets/Arrows/3_no_bg.png"
+dest_files=["res://.godot/imported/3_no_bg.png-6e22b5d9a64d8d98b85c7a80d2d0e27d.ctex"]
 
 [params]
 
