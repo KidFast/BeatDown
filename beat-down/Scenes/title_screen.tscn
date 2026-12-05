@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dufbre1d5ix3q"]
+
+[ext_resource type="Theme" uid="uid://dvkhpoety1di2" path="res://Scenes/Theme/menu_theme.tres" id="1_4gxqj"]
+[ext_resource type="PackedScene" uid="uid://coy27fm5qh0ki" path="res://Scenes/play_button.tscn" id="1_klylv"]
+[ext_resource type="Texture2D" uid="uid://oa5vjt1af74s" path="res://Assets/title_card/main_menu.jpg" id="2_4gxqj"]
+[ext_resource type="Script" uid="uid://dyvd8uirmkk5g" path="res://Scripts/title_screen.gd" id="2_6vd4x"]
+[ext_resource type="Texture2D" uid="uid://dyo3emmqfwb0s" path="res://Assets/title_card/title_no_bg.png" id="3_twnyg"]
+[ext_resource type="Script" uid="uid://cte4bdqmfduci" path="res://Scripts/play_button.gd" id="5_55kwv"]
+[ext_resource type="AudioStream" uid="uid://b2k5l077gaj07" path="res://Assets/Music/Paper crumble.mp3" id="7_6vd4x"]
+
+[node name="TitleScreen" type="Control" unique_id=809543589]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_4gxqj")
+script = ExtResource("2_6vd4x")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1977034052]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="PanelContainer" unique_id=957549429]
+position = Vector2(575, 242)
+rotation = 1.5707964
+scale = Vector2(1.9999994, 1.9999994)
+texture = ExtResource("2_4gxqj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1729480881]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="PanelContainer/VBoxContainer" unique_id=767018116]
+position = Vector2(122, -82)
+scale = Vector2(0.1599997, 0.1599997)
+texture = ExtResource("3_twnyg")
+
+[node name="PlayButton" parent="PanelContainer/VBoxContainer" unique_id=260232782 instance=ExtResource("1_klylv")]
+layout_mode = 2
+script = ExtResource("5_55kwv")
+
+[node name="ClickSound" type="AudioStreamPlayer2D" parent="PanelContainer/VBoxContainer" unique_id=967447629]
+stream = ExtResource("7_6vd4x")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/PlayButton" to="PanelContainer/VBoxContainer/PlayButton" method="_on_pressed"]

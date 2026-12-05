@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://dvkhpoety1di2"]
+
+[ext_resource type="FontFile" uid="uid://b4pt576a0i8te" path="res://Assets/Fonts/rockybilly/Rockybilly.ttf" id="1_na15f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v8bcc"]
+
+[resource]
+default_font = ExtResource("1_na15f")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_v8bcc")
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
+RichTextLabel/font_sizes/normal_font_size = 13

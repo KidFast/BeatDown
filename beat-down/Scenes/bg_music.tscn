@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ccga4phuk8yn8"]
+
+[ext_resource type="AudioStream" uid="uid://bypxlrl4bjvah" path="res://Assets/Music/Luvsic_Nujabes.mp3" id="1_wrh0v"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=1253231259]
+stream = ExtResource("1_wrh0v")
+autoplay = true

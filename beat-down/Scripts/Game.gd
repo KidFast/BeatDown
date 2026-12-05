@@ -128,8 +128,8 @@ func _on_Conductor_beat(position):
 		Global.good = good
 		Global.okay = okay
 		Global.missed = missed
-		#if get_tree().change_scene_to_file("res://Scenes/End.tscn") != 0K:
-			#print("Error changing scene to End")
+		if get_tree().change_scene("res://Scenes/End.tscn") != 0K:
+			print("Error changing scene to End")
 			
 			
 func _spawn_notes(to_spawn):
@@ -156,7 +156,7 @@ func increment_score(by):
 		great += 1
 	elif by == 2:
 		good += 1
-	elif by == 1:
+	elif by == 1
 		okay += 1
 	else:
 		missed += 1

@@ -11,14 +11,16 @@ config_version=5
 [application]
 
 config/name="BeatDown"
-run/main_scene="uid://bipnuafh6abbm"
+run/main_scene="uid://dufbre1d5ix3q"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+BgMusic="*uid://ccga4phuk8yn8"
+
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
