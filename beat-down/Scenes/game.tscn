@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://db2igfeej2i5r" path="res://Assets/Background/notebook.jpg" id="1_o5yvi"]
 [ext_resource type="AudioStream" uid="uid://jdxn8lcsnhr1" path="res://Assets/Music/Lady_Brown_Nujabes.mp3" id="1_qxrlw"]
-[ext_resource type="Script" uid="uid://cwvlfixsmqbwh" path="res://Scripts/Game.gd" id="1_rku1e"]
 [ext_resource type="Texture2D" uid="uid://1exgl8pt1nij" path="res://Assets/Arrows/1.png" id="2_rku1e"]
 [ext_resource type="Script" uid="uid://c8gicv72mfttf" path="res://Scripts/Conductor.gd" id="2_wrm1d"]
 [ext_resource type="Texture2D" uid="uid://fosyarfr5p33" path="res://Assets/Arrows/1_no_bg.png" id="3_rfjv2"]
@@ -72,11 +71,6 @@ animations = [{
 [node name="Game" type="Node2D" unique_id=919558657]
 position = Vector2(-2220, -5165)
 scale = Vector2(0.8399997, 1)
-script = ExtResource("1_rku1e")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=404127103]
-position = Vector2(2426.1914, 3629)
-scale = Vector2(6.09524, 4.0400004)
 
 [node name="road" type="Sprite2D" parent="." unique_id=776308378]
 position = Vector2(3127, 2805.9998)
