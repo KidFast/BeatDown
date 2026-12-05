@@ -1,4 +1,4 @@
-extends Area2D
+extends AnimatedSprite2D
 
 
 const TARGET_Y = 164

@@ -33,7 +33,7 @@ var instance
 func _ready():
 	randomize()
 	
-	$Conductor.play_from_beat(150, 8)
+	$Conductor.play_with_beat_offset(8)
 	
 
 
@@ -128,15 +128,15 @@ func _on_Conductor_beat(position):
 		Global.good = good
 		Global.okay = okay
 		Global.missed = missed
-		if get_tree().change_scene("res://Scenes/End.tscn") != 0K:
-			print("Error changing scene to End")
+		if get_tree().change_scene_to_file("res://Scenes/End.tscn") != OK:
+			print("Error changing scene to end")
 			
 			
 func _spawn_notes(to_spawn):
 	if to_spawn > 0:
 		lane = randi() % 4
 		instance = note.instance()
-		instance.initalize(lane)
+		instance.initialize(lane)
 		add_child(instance)
 	if to_spawn > 1:
 		while rand == lane:
@@ -156,7 +156,7 @@ func increment_score(by):
 		great += 1
 	elif by == 2:
 		good += 1
-	elif by == 1
+	elif by == 1:
 		okay += 1
 	else:
 		missed += 1

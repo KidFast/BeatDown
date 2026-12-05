@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://coy27fm5qh0ki" path="res://Scenes/play_button.tscn" id="1_klylv"]
 [ext_resource type="Texture2D" uid="uid://oa5vjt1af74s" path="res://Assets/title_card/main_menu.jpg" id="2_4gxqj"]
 [ext_resource type="Script" uid="uid://dyvd8uirmkk5g" path="res://Scripts/title_screen.gd" id="2_6vd4x"]
+[ext_resource type="PackedScene" uid="uid://ccga4phuk8yn8" path="res://Scenes/bg_music.tscn" id="3_6vd4x"]
 [ext_resource type="Texture2D" uid="uid://dyo3emmqfwb0s" path="res://Assets/title_card/title_no_bg.png" id="3_twnyg"]
 [ext_resource type="Script" uid="uid://cte4bdqmfduci" path="res://Scripts/play_button.gd" id="5_55kwv"]
-[ext_resource type="AudioStream" uid="uid://b2k5l077gaj07" path="res://Assets/Music/Paper crumble.mp3" id="7_6vd4x"]
 
 [node name="TitleScreen" type="Control" unique_id=809543589]
 layout_mode = 3
@@ -17,6 +17,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_4gxqj")
 script = ExtResource("2_6vd4x")
+
+[node name="AudioStreamPlayer2D" parent="." unique_id=1253231259 instance=ExtResource("3_6vd4x")]
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1977034052]
 layout_mode = 1
@@ -45,8 +47,5 @@ texture = ExtResource("3_twnyg")
 [node name="PlayButton" parent="PanelContainer/VBoxContainer" unique_id=260232782 instance=ExtResource("1_klylv")]
 layout_mode = 2
 script = ExtResource("5_55kwv")
-
-[node name="ClickSound" type="AudioStreamPlayer2D" parent="PanelContainer/VBoxContainer" unique_id=967447629]
-stream = ExtResource("7_6vd4x")
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/PlayButton" to="PanelContainer/VBoxContainer/PlayButton" method="_on_pressed"]

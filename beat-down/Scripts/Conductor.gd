@@ -62,8 +62,9 @@ func play_from_beat (beat, offset):
 		if measur > measures:
 			measur = 1
 		i += 1
-		
-func _on_StartTimer_timeout():
+
+
+func _on_start_timer_timeout() -> void:
 	song_position_in_beats += 1
 	if song_position_in_beats < beats_before_start:
 		$StartTimer.start()

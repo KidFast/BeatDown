@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://c14wa3kn2oyx"]
 
-[node name="Node2D" type="Node2D" unique_id=1928975174]
+[ext_resource type="Script" uid="uid://c8gicv72mfttf" path="res://Scripts/Conductor.gd" id="1_5rtww"]
+
+[node name="Conductor" type="AudioStreamPlayer" unique_id=9165859]
+script = ExtResource("1_5rtww")
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1735260980]
+
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
