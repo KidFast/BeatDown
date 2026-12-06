@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://1exgl8pt1nij" path="res://Assets/Arrows/1.png" id="2_mnjcn"]
 [ext_resource type="Texture2D" uid="uid://b7qvh1cp23nfd" path="res://Assets/Arrows/2.png" id="3_ctr0h"]
 [ext_resource type="Texture2D" uid="uid://6gtgh026gyht" path="res://Assets/Arrows/4.png" id="4_3i5wc"]
+[ext_resource type="Texture2D" uid="uid://coumu2fjs6x5x" path="res://Assets/particles/star.png" id="6_ctr0h"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1pdcj"]
 animations = [{
@@ -13,10 +14,10 @@ animations = [{
 "texture": ExtResource("1_85erj")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_mnjcn")
+"texture": ExtResource("3_ctr0h")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_ctr0h")
+"texture": ExtResource("2_mnjcn")
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_3i5wc")
@@ -41,8 +42,19 @@ position = Vector2(1, 19)
 shape = SubResource("RectangleShape2D_ucs03")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=284356386]
+emitting = false
+amount = 16
+texture = ExtResource("6_ctr0h")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
 
 [node name="Timer" type="Timer" parent="." unique_id=1175900499]
+wait_time = 0.3
+one_shot = true
 
 [node name="Node2D" type="Node2D" parent="." unique_id=491929475]
 

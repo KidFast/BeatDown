@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://pwnph14lepx6"]
+
+[ext_resource type="Texture2D" uid="uid://cuqvuon82u00" path="res://Assets/Arrows/0.png" id="1_w0yuj"]
+[ext_resource type="Texture2D" uid="uid://cttopsb6jk4g" path="res://Assets/Arrows/0_no_bg.png" id="2_hqw0g"]
+[ext_resource type="Script" uid="uid://cwccj8g251pbm" path="res://Scripts/arrow_button.gd" id="3_arsec"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3dryh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_w0yuj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_hqw0g")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c4gve"]
+size = Vector2(129.16602, 96.6662)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gd248"]
+size = Vector2(391.6646, 92.49956)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qw7ct"]
+size = Vector2(516.66406, 108.33278)
+
+[node name="ArrowButton" type="AnimatedSprite2D" unique_id=1431078053]
+scale = Vector2(0.12000058, 0.12000058)
+sprite_frames = SubResource("SpriteFrames_3dryh")
+script = ExtResource("3_arsec")
+
+[node name="PerfectArea" type="Area2D" parent="." unique_id=1586209433]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PerfectArea" unique_id=1874991448]
+position = Vector2(-47.916454, -8.333295)
+scale = Vector2(1.0000004, 1.0000004)
+shape = SubResource("RectangleShape2D_c4gve")
+
+[node name="GoodArea" type="Area2D" parent="." unique_id=1857771778]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GoodArea" unique_id=1000417402]
+position = Vector2(-24.99988, -8.333293)
+scale = Vector2(1.0000006, 1.0000006)
+shape = SubResource("RectangleShape2D_gd248")
+
+[node name="OkayArea" type="Area2D" parent="." unique_id=1281099530]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OkayArea" unique_id=1954152018]
+position = Vector2(-41.66649, -4.1666527)
+scale = Vector2(1.0000005, 1.0000005)
+shape = SubResource("RectangleShape2D_qw7ct")
+
+[node name="PushTimer" type="Timer" parent="." unique_id=930715750]
+
+[connection signal="area_entered" from="PerfectArea" to="." method="_on_PerfectArea_area_entered"]
+[connection signal="area_exited" from="PerfectArea" to="." method="_on_PerfectArea_area_exited"]
+[connection signal="area_entered" from="GoodArea" to="." method="_on_GoodArea_area_entered"]
+[connection signal="area_exited" from="GoodArea" to="." method="_on_GoodArea_area_exited"]
+[connection signal="area_entered" from="OkayArea" to="." method="_on_OkayArea_area_entered"]
+[connection signal="area_exited" from="OkayArea" to="." method="_on_OkayArea_area_exited"]
+[connection signal="timeout" from="PushTimer" to="." method="_on_pushTimer_tmeout"]

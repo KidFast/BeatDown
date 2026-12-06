@@ -5,10 +5,17 @@ const TARGET_Y = 164
 const SPAWN_Y = -16
 const DIST_TO_TARGET = TARGET_Y - SPAWN_Y
 
-const LEFT_LANE_SPAWN = Vector2(100, SPAWN_Y)
-const LEFT_TWO_LANE_SPAWN = Vector2(120, SPAWN_Y)
-const RIGHT_LANE_SPAWN = Vector2(160, SPAWN_Y)
-const RIGHT_TWO_LANE_SPAWN = Vector2(200, SPAWN_Y)
+# --- PLAYER 1 (Left Side) ---
+const P1_LEFT_LANE_SPAWN      = Vector2(385, SPAWN_Y)
+const P1_LEFT_TWO_LANE_SPAWN  = Vector2(420, SPAWN_Y)
+const P1_RIGHT_TWO_LANE_SPAWN = Vector2(455, SPAWN_Y)
+const P1_RIGHT_LANE_SPAWN     = Vector2(490, SPAWN_Y)
+
+# --- PLAYER 2 (Right Side) ---
+const P2_LEFT_LANE_SPAWN      = Vector2(675, SPAWN_Y)
+const P2_LEFT_TWO_LANE_SPAWN  = Vector2(710, SPAWN_Y)
+const P2_RIGHT_TWO_LANE_SPAWN = Vector2(745, SPAWN_Y)
+const P2_RIGHT_LANE_SPAWN     = Vector2(780, SPAWN_Y)
 
 var speed = 0
 var hit = false
@@ -28,16 +35,20 @@ func _physics_process(delta):
 func initialize(lane):
 	if lane == 0:
 		$AnimatedSprite.frame = 0
-		position = LEFT_LANE_SPAWN
+		position = P1_LEFT_LANE_SPAWN
+		position = P2_LEFT_LANE_SPAWN
 	elif lane == 1:
 		$AnimatedSprite.frame = 1
-		position = LEFT_TWO_LANE_SPAWN
+		position = P1_LEFT_TWO_LANE_SPAWN
+		position = P2_LEFT_TWO_LANE_SPAWN
 	elif lane == 2:
 		$AnimatedSprite.frame = 2
-		position = RIGHT_TWO_LANE_SPAWN
-	elif lane == 4:
-		$AnimatedSprite.frame = 4
-		position = RIGHT_LANE_SPAWN
+		position = P1_RIGHT_TWO_LANE_SPAWN
+		position = P2_RIGHT_TWO_LANE_SPAWN
+	elif lane == 3:
+		$AnimatedSprite.frame = 3
+		position = P1_RIGHT_LANE_SPAWN
+		position = P2_RIGHT_LANE_SPAWN
 	else:
 		printerr("invald lane set for note: " + str(lane))
 		return

@@ -2,73 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://yquf5idpkunp" path="res://Assets/Arrows/game_bg.jpg" id="1_2pi4i"]
 [ext_resource type="Script" uid="uid://cwvlfixsmqbwh" path="res://Scripts/Game.gd" id="1_rdssm"]
-[ext_resource type="AudioStream" uid="uid://jdxn8lcsnhr1" path="res://Assets/Music/Lady_Brown_Nujabes.mp3" id="1_vlt5j"]
-[ext_resource type="Texture2D" uid="uid://cuqvuon82u00" path="res://Assets/Arrows/0.png" id="2_0i671"]
-[ext_resource type="Script" uid="uid://c8gicv72mfttf" path="res://Scripts/Conductor.gd" id="2_2pi4i"]
-[ext_resource type="Texture2D" uid="uid://cttopsb6jk4g" path="res://Assets/Arrows/0_no_bg.png" id="3_xj04v"]
-[ext_resource type="Texture2D" uid="uid://b7qvh1cp23nfd" path="res://Assets/Arrows/2.png" id="4_ws1fu"]
-[ext_resource type="Script" uid="uid://dmfhalhhkvxjo" path="res://Scripts/Note.gd" id="5_mkn5r"]
-[ext_resource type="Texture2D" uid="uid://nj2gygyd4f3p" path="res://Assets/Arrows/2_no_bg.png" id="5_rdssm"]
-[ext_resource type="Texture2D" uid="uid://btxw70erctcep" path="res://Assets/Arrows/3.png" id="6_mkn5r"]
-[ext_resource type="Texture2D" uid="uid://cr2hhwxjf06jp" path="res://Assets/Arrows/3_no_bg.png" id="7_qtgaw"]
-[ext_resource type="Texture2D" uid="uid://1exgl8pt1nij" path="res://Assets/Arrows/1.png" id="8_korts"]
-[ext_resource type="Texture2D" uid="uid://fosyarfr5p33" path="res://Assets/Arrows/1_no_bg.png" id="9_v3fwx"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_3dryh"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_0i671")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_xj04v")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_wb7ng"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_ws1fu")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_rdssm")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_x78u1"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("6_mkn5r")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_qtgaw")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_8vphm"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("8_korts")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_v3fwx")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="PackedScene" uid="uid://pwnph14lepx6" path="res://Scenes/ArrowButton.tscn" id="3_mkn5r"]
+[ext_resource type="PackedScene" uid="uid://c14wa3kn2oyx" path="res://Scenes/Conductor.tscn" id="12_rdssm"]
 
 [node name="Rythm_Game" type="Node2D" unique_id=919558657]
 script = ExtResource("1_rdssm")
@@ -83,63 +18,43 @@ texture = ExtResource("1_2pi4i")
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="ArrowRight2" type="AnimatedSprite2D" parent="P1" unique_id=518261318]
-position = Vector2(164, 541)
-scale = Vector2(0.12000058, 0.12000058)
-sprite_frames = SubResource("SpriteFrames_3dryh")
-script = ExtResource("5_mkn5r")
+[node name="ArrowR" parent="P1" unique_id=1431078053 instance=ExtResource("3_mkn5r")]
+position = Vector2(163.00002, 542.00006)
 
-[node name="ArrowDown" type="AnimatedSprite2D" parent="P1" unique_id=240018787]
-position = Vector2(238, 541)
-scale = Vector2(0.12000058, 0.12000058)
-sprite_frames = SubResource("SpriteFrames_wb7ng")
-script = ExtResource("5_mkn5r")
+[node name="ArrowL" parent="P1" unique_id=1178110266 instance=ExtResource("3_mkn5r")]
+position = Vector2(404.00003, 542)
+rotation = -3.1415927
 
-[node name="ArrowLeft" type="AnimatedSprite2D" parent="P1" unique_id=248649390]
-position = Vector2(398.00003, 541)
-scale = Vector2(0.12000058, 0.12000058)
-sprite_frames = SubResource("SpriteFrames_x78u1")
-script = ExtResource("5_mkn5r")
+[node name="ArrowU" parent="P1" unique_id=1132096286 instance=ExtResource("3_mkn5r")]
+position = Vector2(324, 548)
+rotation = 1.5707964
 
-[node name="ArrowUp" type="AnimatedSprite2D" parent="P1" unique_id=486017703]
-position = Vector2(322, 541)
-scale = Vector2(0.12000058, 0.12000058)
-sprite_frames = SubResource("SpriteFrames_8vphm")
-script = ExtResource("5_mkn5r")
+[node name="ArrowD" parent="P1" unique_id=810120086 instance=ExtResource("3_mkn5r")]
+position = Vector2(233.99998, 542)
+rotation = -1.5707964
 
-[node name="P2" type="VBoxContainer" parent="." unique_id=1732860563]
-offset_left = 528.0
-offset_right = 568.0
+[node name="P2" type="VBoxContainer" parent="." unique_id=46487494]
+offset_left = 522.0
+offset_right = 562.0
 offset_bottom = 40.0
 
-[node name="ArrowRight2" type="AnimatedSprite2D" parent="P2" unique_id=899717834]
-position = Vector2(164, 541)
-scale = Vector2(0.12000058, 0.12000058)
-sprite_frames = SubResource("SpriteFrames_3dryh")
-script = ExtResource("5_mkn5r")
+[node name="ArrowR" parent="P2" unique_id=1322613824 instance=ExtResource("3_mkn5r")]
+position = Vector2(163.00002, 542.00006)
 
-[node name="ArrowDown" type="AnimatedSprite2D" parent="P2" unique_id=1544809456]
-position = Vector2(238, 541)
-scale = Vector2(0.12000058, 0.12000058)
-sprite_frames = SubResource("SpriteFrames_wb7ng")
-script = ExtResource("5_mkn5r")
+[node name="ArrowL" parent="P2" unique_id=25062090 instance=ExtResource("3_mkn5r")]
+position = Vector2(404.00003, 542)
+rotation = -3.1415927
 
-[node name="ArrowLeft" type="AnimatedSprite2D" parent="P2" unique_id=157145989]
-position = Vector2(398.00003, 541)
-scale = Vector2(0.12000058, 0.12000058)
-sprite_frames = SubResource("SpriteFrames_x78u1")
-script = ExtResource("5_mkn5r")
+[node name="ArrowU" parent="P2" unique_id=678634801 instance=ExtResource("3_mkn5r")]
+position = Vector2(324, 548)
+rotation = 1.5707964
 
-[node name="ArrowUp" type="AnimatedSprite2D" parent="P2" unique_id=921576999]
-position = Vector2(322, 541)
-scale = Vector2(0.12000058, 0.12000058)
-sprite_frames = SubResource("SpriteFrames_8vphm")
-script = ExtResource("5_mkn5r")
+[node name="ArrowD" parent="P2" unique_id=997604714 instance=ExtResource("3_mkn5r")]
+position = Vector2(233.99998, 542)
+rotation = -1.5707964
 
 [node name="Label" type="Label" parent="." unique_id=1303550516]
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="Conductor" type="AudioStreamPlayer" parent="." unique_id=1742132917]
-stream = ExtResource("1_vlt5j")
-script = ExtResource("2_2pi4i")
+[node name="Conductor" parent="." unique_id=9165859 instance=ExtResource("12_rdssm")]
