@@ -291,12 +291,17 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_455j2"]
 size = Vector2(20, 35)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c4gve"]
+size = Vector2(20, 35)
+
 [node name="Sylas" type="CharacterBody2D" unique_id=72009688]
 script = ExtResource("1_3difc")
+speed = 200.0
+jump_force = -250.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1116171350]
 sprite_frames = SubResource("SpriteFrames_3difc")
-animation = &"idle"
+animation = &"attack"
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=982385657]
 position = Vector2(10, 0)
@@ -307,9 +312,15 @@ position = Vector2(0, 16.5)
 shape = SubResource("RectangleShape2D_455j2")
 disabled = true
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=1326633511]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1326633511 groups=["hurtbox"]]
 collision_layer = 3
 
-[node name="Hurtbox" type="CollisionShape2D" parent="Hurtbox" unique_id=523080621]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=523080621]
 position = Vector2(0, 16.5)
 shape = SubResource("RectangleShape2D_455j2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2093129631]
+position = Vector2(0, 16.5)
+shape = SubResource("RectangleShape2D_c4gve")
+
+[connection signal="area_entered" from="AttackHitbox" to="." method="_on_attack_hitbox_area_entered"]

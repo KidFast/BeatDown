@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var speed = 300.0
 @export var jump_force = -400.0
 @export var gravity = 980.0
-var is_facing_right = false # Changed to false because your sprite naturally faces left!
+var is_facing_right = true 
 
 var is_attacking = false
 var is_hurt = false
@@ -20,11 +20,8 @@ var double_tap_threshold = 0.25
 func _ready():
 	set_physics_process(false)
 	hide()
-	
-	# Assuming the sprite faces LEFT by default in your images
 	sprite.flip_h = false 
 	
-	# Save the original position of the hitbox (which should be on the LEFT)
 	if not attack_hitbox.has_meta("original_x"):
 		attack_hitbox.set_meta("original_x", attack_hitbox.position.x)
 
@@ -34,9 +31,8 @@ func start_fight():
 	set_physics_process(true)
 	velocity = Vector2.ZERO
 	
-	# Reset to default facing left
 	sprite.flip_h = false
-	is_facing_right = false
+	is_facing_right = true
 	attack_hitbox.position.x = attack_hitbox.get_meta("original_x")
 	sprite.play("idle")
 
@@ -79,17 +75,14 @@ func _physics_process(delta):
 		velocity.x = direction * speed
 		sprite.play("run")
 		
-		# FIXED: Flipping logic matches your left-facing sprite
 		if direction > 0: 
-			sprite.flip_h = true # Face Right
+			sprite.flip_h = false 
 			is_facing_right = true
-			# Flip hitbox to the right side
-			attack_hitbox.position.x = -attack_hitbox.get_meta("original_x")
-		else: 
-			sprite.flip_h = false # Face Left
-			is_facing_right = false
-			# Keep hitbox on the left side
 			attack_hitbox.position.x = attack_hitbox.get_meta("original_x")
+		else: 
+			sprite.flip_h = true 
+			is_facing_right = false
+			attack_hitbox.position.x = -attack_hitbox.get_meta("original_x")
 			
 	elif not is_attacking and dash_cooldown <= 0:
 		velocity.x = move_toward(velocity.x, 0, speed * 10) 
@@ -111,7 +104,6 @@ func perform_attack():
 	sprite.play("attack")
 	attack_hitbox.monitoring = true
 	
-	# Wait 0.4 seconds instead of waiting for a looping animation
 	await get_tree().create_timer(0.4).timeout
 	
 	attack_hitbox.monitoring = false
@@ -122,13 +114,13 @@ func perform_attack():
 func perform_dash(direction):
 	dash_cooldown = 0.6 
 	if direction > 0:
-		sprite.flip_h = true 
+		sprite.flip_h = false 
 		is_facing_right = true
-		attack_hitbox.position.x = -attack_hitbox.get_meta("original_x")
-	else:
-		sprite.flip_h = false
-		is_facing_right = false
 		attack_hitbox.position.x = attack_hitbox.get_meta("original_x")
+	else:
+		sprite.flip_h = true 
+		is_facing_right = false
+		attack_hitbox.position.x = -attack_hitbox.get_meta("original_x")
 		
 	velocity.x = direction * (speed * 2.5)
 	sprite.play("idle") 
@@ -151,12 +143,13 @@ func take_damage(amount, knockback_dir):
 		sprite.play("idle")
 
 func _on_attack_hitbox_area_entered(area):
-	# This will now print if it touches ANYTHING
-	print("Attack Hitbox touched: ", area.name, " / Parent: ", area.get_parent().name)
+	# --- HUGE DEBUG PRINT ---
+	print("SWORD HIT: ", area.name, " | Groups: ", area.get_groups())
 	
-	if area.name == "Hurtbox" and area.get_parent() != self:
+	# Look for the group instead of the name
+	if area.is_in_group("hurtbox") and area.get_parent() != self:
 		var damage_mult = Global.p1_damage_mult if player_id == 1 else Global.p2_damage_mult
-		damage_mult = max(1.0, damage_mult) # Enforce minimum 1.0x multiplier
+		damage_mult = max(1.0, damage_mult) 
 		
 		var final_damage = 10.0 * damage_mult 
 		var knockback = 1 if is_facing_right else -1

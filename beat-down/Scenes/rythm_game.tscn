@@ -141,6 +141,7 @@ texture = ExtResource("1_2pi4i")
 z_index = 1
 position = Vector2(156, 325)
 scale = Vector2(5, 6.417)
+speed = 400.0
 
 [node name="P2_Fighter" parent="FightingSection" unique_id=1565104934 instance=ExtResource("8_c3xuu")]
 z_index = 1
