@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://coy27fm5qh0ki" path="res://Scenes/play_button.tscn" id="4_tjvro"]
 [ext_resource type="Script" uid="uid://dop26jlcjyje5" path="res://Scripts/next_button.gd" id="5_v8bcc"]
 
+[sub_resource type="SystemFont" id="SystemFont_gd248"]
+
 [node name="TitleScreen" type="Control" unique_id=809543589]
 layout_mode = 3
 anchors_preset = 15
@@ -60,5 +62,27 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Next"
 script = ExtResource("5_v8bcc")
+
+[node name="Label2" type="Label" parent="." unique_id=1143871474]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 129.0
+offset_right = 731.0
+offset_bottom = 210.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_gd248")
+theme_override_font_sizes/font_size = 16
+text = "P1 Controls: Q W E R"
+
+[node name="Label3" type="Label" parent="." unique_id=1064043231]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 164.0
+offset_right = 731.0
+offset_bottom = 245.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_gd248")
+theme_override_font_sizes/font_size = 16
+text = "P2 Controls: I O P ["
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/NextButton" to="PanelContainer/VBoxContainer/NextButton" method="_on_pressed"]

@@ -14,10 +14,10 @@ animations = [{
 "texture": ExtResource("1_85erj")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_ctr0h")
+"texture": ExtResource("2_mnjcn")
 }, {
 "duration": 1.0,
-"texture": ExtResource("2_mnjcn")
+"texture": ExtResource("3_ctr0h")
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_3i5wc")
@@ -30,11 +30,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ucs03"]
 size = Vector2(188, 249)
 
-[node name="Note" type="Area2D" unique_id=926824308]
+[node name="Note" type="Area2D" unique_id=926824308 groups=["note"]]
 script = ExtResource("1_mnjcn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1799666374]
-rotation = 1.5707964
+scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_1pdcj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1831910110]
@@ -63,3 +63,5 @@ offset_right = 40.0
 offset_bottom = 23.0
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]

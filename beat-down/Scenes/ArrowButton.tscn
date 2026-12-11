@@ -19,13 +19,13 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c4gve"]
-size = Vector2(129.16602, 96.6662)
+size = Vector2(99.99948, 133.33255)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gd248"]
-size = Vector2(391.6646, 92.49956)
+size = Vector2(141.66588, 241.66536)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qw7ct"]
-size = Vector2(516.66406, 108.33278)
+size = Vector2(199.99886, 349.99792)
 
 [node name="ArrowButton" type="AnimatedSprite2D" unique_id=1431078053]
 scale = Vector2(0.12000058, 0.12000058)
@@ -35,22 +35,22 @@ script = ExtResource("3_arsec")
 [node name="PerfectArea" type="Area2D" parent="." unique_id=1586209433]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PerfectArea" unique_id=1874991448]
-position = Vector2(-47.916454, -8.333295)
-scale = Vector2(1.0000004, 1.0000004)
+position = Vector2(-33.333202, -8.333282)
+scale = Vector2(1.0000011, 1.0000011)
 shape = SubResource("RectangleShape2D_c4gve")
 
 [node name="GoodArea" type="Area2D" parent="." unique_id=1857771778]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GoodArea" unique_id=1000417402]
-position = Vector2(-24.99988, -8.333293)
-scale = Vector2(1.0000006, 1.0000006)
+position = Vector2(-29.166538, -4.166673)
+scale = Vector2(1.0000011, 1.0000011)
 shape = SubResource("RectangleShape2D_gd248")
 
 [node name="OkayArea" type="Area2D" parent="." unique_id=1281099530]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OkayArea" unique_id=1954152018]
-position = Vector2(-41.66649, -4.1666527)
-scale = Vector2(1.0000005, 1.0000005)
+position = Vector2(-33.333202, -1.589451e-05)
+scale = Vector2(1.0000013, 1.0000013)
 shape = SubResource("RectangleShape2D_qw7ct")
 
 [node name="PushTimer" type="Timer" parent="." unique_id=930715750]
@@ -61,4 +61,4 @@ shape = SubResource("RectangleShape2D_qw7ct")
 [connection signal="area_exited" from="GoodArea" to="." method="_on_GoodArea_area_exited"]
 [connection signal="area_entered" from="OkayArea" to="." method="_on_OkayArea_area_entered"]
 [connection signal="area_exited" from="OkayArea" to="." method="_on_OkayArea_area_exited"]
-[connection signal="timeout" from="PushTimer" to="." method="_on_pushTimer_tmeout"]
+[connection signal="timeout" from="PushTimer" to="." method="_on_pushTimer_timeout"]

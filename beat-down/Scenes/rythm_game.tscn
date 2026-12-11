@@ -2,59 +2,259 @@
 
 [ext_resource type="Texture2D" uid="uid://yquf5idpkunp" path="res://Assets/Arrows/game_bg.jpg" id="1_2pi4i"]
 [ext_resource type="Script" uid="uid://cwvlfixsmqbwh" path="res://Scripts/Game.gd" id="1_rdssm"]
+[ext_resource type="AudioStream" uid="uid://jdxn8lcsnhr1" path="res://Assets/Music/Lady_Brown_Nujabes.mp3" id="1_vlt5j"]
+[ext_resource type="Script" uid="uid://o56ts1koq21j" path="res://Scenes/Main.gd" id="1_xj04v"]
 [ext_resource type="PackedScene" uid="uid://pwnph14lepx6" path="res://Scenes/ArrowButton.tscn" id="3_mkn5r"]
+[ext_resource type="Script" uid="uid://c3mbi0ebjndck" path="res://Scenes/FightingGame.gd" id="7_wb7ng"]
+[ext_resource type="PackedScene" uid="uid://btnjmgtf0l2ms" path="res://Scenes/Sylas.tscn" id="8_c3xuu"]
+[ext_resource type="Texture2D" uid="uid://pckcfs65c6x2" path="res://Assets/Health_Bar/0.png" id="8_korts"]
+[ext_resource type="Texture2D" uid="uid://bhjekq3wd81yj" path="res://Assets/Health_Bar/8.png" id="9_v3fwx"]
+[ext_resource type="Texture2D" uid="uid://db0udurmp7eep" path="res://Assets/Health_Bar/20.png" id="10_c3xuu"]
+[ext_resource type="Texture2D" uid="uid://p0v7prwpybow" path="res://Assets/Health_Bar/32.png" id="11_es6tt"]
+[ext_resource type="Texture2D" uid="uid://dspau4giasbfg" path="res://Assets/Health_Bar/50.png" id="12_p48kx"]
 [ext_resource type="PackedScene" uid="uid://c14wa3kn2oyx" path="res://Scenes/Conductor.tscn" id="12_rdssm"]
+[ext_resource type="Texture2D" uid="uid://utt1rcc6cxp" path="res://Assets/Health_Bar/68.png" id="13_u3c32"]
+[ext_resource type="Texture2D" uid="uid://cnvwjpingfwv6" path="res://Assets/Health_Bar/84.png" id="14_ra5km"]
+[ext_resource type="Texture2D" uid="uid://e0i1ypsali2r" path="res://Assets/Health_Bar/100.png" id="15_ltdoy"]
+[ext_resource type="Texture2D" uid="uid://h3olieo0ijp2" path="res://Assets/Health_Bar/Frame.png" id="16_v3fwx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c4gve"]
+size = Vector2(20.935658, 21.669628)
+
+[sub_resource type="Theme" id="Theme_c4gve"]
+
+[sub_resource type="Theme" id="Theme_gd248"]
+
+[sub_resource type="Theme" id="Theme_qw7ct"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wb7ng"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_korts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_v3fwx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_c3xuu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_es6tt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_p48kx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_u3c32")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ra5km")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ltdoy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Rythm_Game" type="Node2D" unique_id=919558657]
+script = ExtResource("1_xj04v")
+metadata/_edit_vertical_guides_ = [155.0, 234.0, 326.0, 411.0, 687.0, 762.0, 855.0, 940.0, -420.0, -344.0, -250.0, -166.0, 116.0, 185.0, 277.0, 372.0]
+metadata/_edit_horizontal_guides_ = [375.0, 418.0]
+
+[node name="Conductor" parent="." unique_id=9165859 instance=ExtResource("12_rdssm")]
+stream = ExtResource("1_vlt5j")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=835122320]
+
+[node name="RhythmSection" type="Node2D" parent="." unique_id=843890997]
 script = ExtResource("1_rdssm")
 
-[node name="road" type="Sprite2D" parent="." unique_id=776308378]
+[node name="road" type="Sprite2D" parent="RhythmSection" unique_id=776308378]
+rotation = 1.5707964
+scale = Vector2(1.44, 1.44)
+texture = ExtResource("1_2pi4i")
+
+[node name="P1" type="Node2D" parent="RhythmSection" unique_id=1694556708]
+position = Vector2(-575, -307)
+
+[node name="ArrowR" parent="RhythmSection/P1" unique_id=1431078053 instance=ExtResource("3_mkn5r")]
+position = Vector2(163, 542)
+input = "L1"
+
+[node name="ArrowD" parent="RhythmSection/P1" unique_id=810120086 instance=ExtResource("3_mkn5r")]
+position = Vector2(233.99998, 542)
+rotation = -1.5707964
+input = "D1"
+
+[node name="ArrowU" parent="RhythmSection/P1" unique_id=1132096286 instance=ExtResource("3_mkn5r")]
+position = Vector2(324, 548)
+rotation = 1.5707964
+input = "U1"
+
+[node name="ArrowL" parent="RhythmSection/P1" unique_id=1178110266 instance=ExtResource("3_mkn5r")]
+position = Vector2(404.00003, 542)
+rotation = 3.1415925
+input = "R1"
+
+[node name="P2" type="Node2D" parent="RhythmSection" unique_id=2099839533]
+position = Vector2(-46, -307)
+
+[node name="ArrowR" parent="RhythmSection/P2" unique_id=1322613824 instance=ExtResource("3_mkn5r")]
+position = Vector2(163.00002, 542.00006)
+input = "L2"
+player_id = 2
+
+[node name="ArrowD" parent="RhythmSection/P2" unique_id=997604714 instance=ExtResource("3_mkn5r")]
+position = Vector2(234, 542)
+rotation = -1.5707964
+input = "D2"
+player_id = 2
+
+[node name="ArrowU" parent="RhythmSection/P2" unique_id=678634801 instance=ExtResource("3_mkn5r")]
+position = Vector2(324, 548)
+rotation = 1.5707964
+input = "U2"
+player_id = 2
+
+[node name="ArrowL" parent="RhythmSection/P2" unique_id=25062090 instance=ExtResource("3_mkn5r")]
+position = Vector2(404, 542)
+rotation = 3.1415925
+input = "R2"
+player_id = 2
+
+[node name="CameraPoint" type="Marker2D" parent="RhythmSection" unique_id=279869098]
+
+[node name="FightingSection" type="Node2D" parent="." unique_id=1676729595]
+position = Vector2(1995, -320)
+script = ExtResource("7_wb7ng")
+
+[node name="road" type="Sprite2D" parent="FightingSection" unique_id=635231152]
 position = Vector2(575, 311)
 rotation = 1.5707964
 scale = Vector2(1.44, 1.44)
 texture = ExtResource("1_2pi4i")
 
-[node name="P1" type="VBoxContainer" parent="." unique_id=567762365]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="P1_Fighter" parent="FightingSection" unique_id=72009688 instance=ExtResource("8_c3xuu")]
+z_index = 1
+position = Vector2(156, 325)
+scale = Vector2(5, 6.417)
 
-[node name="ArrowR" parent="P1" unique_id=1431078053 instance=ExtResource("3_mkn5r")]
-position = Vector2(163.00002, 542.00006)
+[node name="P2_Fighter" parent="FightingSection" unique_id=1565104934 instance=ExtResource("8_c3xuu")]
+z_index = 1
+position = Vector2(761, 328)
+scale = Vector2(5, 6.417)
+player_id = 2
 
-[node name="ArrowL" parent="P1" unique_id=1178110266 instance=ExtResource("3_mkn5r")]
-position = Vector2(404.00003, 542)
-rotation = -3.1415927
+[node name="Floor" type="StaticBody2D" parent="FightingSection" unique_id=1477750851]
+position = Vector2(110, 661)
 
-[node name="ArrowU" parent="P1" unique_id=1132096286 instance=ExtResource("3_mkn5r")]
-position = Vector2(324, 548)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FightingSection/Floor" unique_id=400043003]
+position = Vector2(426.21875, 2.9939117)
+scale = Vector2(62.456226, 4.798782)
+shape = SubResource("RectangleShape2D_c4gve")
+
+[node name="LeftWall" type="StaticBody2D" parent="FightingSection" unique_id=505079765]
+position = Vector2(43.999992, -319.00012)
 rotation = 1.5707964
 
-[node name="ArrowD" parent="P1" unique_id=810120086 instance=ExtResource("3_mkn5r")]
-position = Vector2(233.99998, 542)
-rotation = -1.5707964
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FightingSection/LeftWall" unique_id=1571458760]
+position = Vector2(426.21875, 2.9939117)
+scale = Vector2(62.456226, 4.798782)
+shape = SubResource("RectangleShape2D_c4gve")
 
-[node name="P2" type="VBoxContainer" parent="." unique_id=46487494]
-offset_left = 522.0
-offset_right = 562.0
-offset_bottom = 40.0
-
-[node name="ArrowR" parent="P2" unique_id=1322613824 instance=ExtResource("3_mkn5r")]
-position = Vector2(163.00002, 542.00006)
-
-[node name="ArrowL" parent="P2" unique_id=25062090 instance=ExtResource("3_mkn5r")]
-position = Vector2(404.00003, 542)
-rotation = -3.1415927
-
-[node name="ArrowU" parent="P2" unique_id=678634801 instance=ExtResource("3_mkn5r")]
-position = Vector2(324, 548)
+[node name="RightWall" type="StaticBody2D" parent="FightingSection" unique_id=1934121091]
+position = Vector2(1055.0001, -204.99998)
 rotation = 1.5707964
 
-[node name="ArrowD" parent="P2" unique_id=997604714 instance=ExtResource("3_mkn5r")]
-position = Vector2(233.99998, 542)
-rotation = -1.5707964
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FightingSection/RightWall" unique_id=185555204]
+position = Vector2(426.21875, 2.9939117)
+scale = Vector2(62.456226, 4.798782)
+shape = SubResource("RectangleShape2D_c4gve")
 
-[node name="Label" type="Label" parent="." unique_id=1303550516]
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="CameraPoint" type="Marker2D" parent="FightingSection" unique_id=1287734279]
+position = Vector2(571, 321)
 
-[node name="Conductor" parent="." unique_id=9165859 instance=ExtResource("12_rdssm")]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1234613012]
+
+[node name="P1Label" type="Label" parent="UI" unique_id=1303550516]
+offset_left = 117.0
+offset_top = 10.0
+offset_right = 157.0
+offset_bottom = 45.0
+theme = SubResource("Theme_c4gve")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "0"
+
+[node name="P1Combo" type="Label" parent="UI" unique_id=758885016]
+offset_left = 120.0
+offset_top = 27.0
+offset_right = 160.0
+offset_bottom = 62.0
+theme = SubResource("Theme_gd248")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="P2Label2" type="Label" parent="UI" unique_id=1961877208]
+offset_left = 972.0
+offset_top = 14.0
+offset_right = 1012.0
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "0"
+
+[node name="P2Combo2" type="Label" parent="UI" unique_id=183360474]
+offset_left = 965.0
+offset_top = 41.0
+offset_right = 1005.0
+offset_bottom = 76.0
+theme = SubResource("Theme_qw7ct")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="TimerLabel" type="Label" parent="UI" unique_id=977868799]
+offset_left = 561.0
+offset_top = 21.0
+offset_right = 601.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="Winner" type="Label" parent="UI" unique_id=1037536272]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -21.0
+offset_right = 20.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="P1HealthBar" type="Node2D" parent="UI" unique_id=196544399]
+position = Vector2(112, 112.99999)
+scale = Vector2(2.502, 1.872)
+
+[node name="Fill" type="AnimatedSprite2D" parent="UI/P1HealthBar" unique_id=1609676308]
+sprite_frames = SubResource("SpriteFrames_wb7ng")
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/P1HealthBar" unique_id=531027814]
+texture = ExtResource("16_v3fwx")
+
+[node name="P2HealthBar" type="Node2D" parent="UI" unique_id=478750089]
+position = Vector2(968.99994, 112.99999)
+scale = Vector2(2.502, 1.872)
+
+[node name="Fill" type="AnimatedSprite2D" parent="UI/P2HealthBar" unique_id=671911531]
+sprite_frames = SubResource("SpriteFrames_wb7ng")
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/P2HealthBar" unique_id=921841731]
+texture = ExtResource("16_v3fwx")

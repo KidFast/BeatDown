@@ -1,6 +1,6 @@
 extends AudioStreamPlayer
 
-@export var bpm := 100
+@export var bpm := 94
 @export var measures := 4
 
 
@@ -29,6 +29,7 @@ func _physics_process(_delta):
 	if playing:
 			song_position = get_playback_position() + AudioServer.get_time_since_last_mix()
 			song_position -= AudioServer.get_output_latency()
+			
 			song_position_in_beats = int(floor(song_position / sec_per_beat)) + beats_before_start
 			_report_beat()
 
@@ -37,7 +38,7 @@ func _report_beat():
 		if measur > measures:
 			measur = 1
 		emit_signal("beat", song_position_in_beats)
-		emit_signal("measure", measure)
+		emit_signal("measure", measur)
 		last_reported_beat = song_position_in_beats
 		measur += 1
 		
@@ -66,13 +67,16 @@ func play_from_beat (beat, offset):
 
 func _on_start_timer_timeout() -> void:
 	song_position_in_beats += 1
-	if song_position_in_beats < beats_before_start:
+	if song_position_in_beats < beats_before_start - 1:
 		$StartTimer.start()
 	elif song_position_in_beats == beats_before_start - 1:
-		$StartTimer.wait_time = $StartTimer.wait_time - (AudioServer.get_time_to_next_mix() + AudioServer.get_output_latency())
+		$StartTimer.wait_time = sec_per_beat - (AudioServer.get_time_to_next_mix() + AudioServer.get_output_latency())
 		
 		$StartTimer.start()
 	else:
 		play()
-		$StartTimer.start()
+		$StartTimer.wait_time = sec_per_beat
+		
+		last_reported_beat = song_position_in_beats
+		
 	_report_beat()
